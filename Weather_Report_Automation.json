@@ -1,0 +1,534 @@
+{
+  "name": "Weather Report Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Location Selector",
+        "formDescription": "Select a unique Location from list",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Select Location",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Chicago"
+                  },
+                  {
+                    "option": "Miami"
+                  },
+                  {
+                    "option": "New York"
+                  },
+                  {
+                    "option": "Phoenix"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -768,
+        -32
+      ],
+      "id": "dcf0135f-ddaa-4359-a2c4-066dbdc4c61c",
+      "name": "Location selection form",
+      "webhookId": "82b51ed6-e06f-40e0-b0de-532cd2c8e588"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['Select Location'] }}",
+                    "rightValue": "Chicago",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "bd180544-0b1c-4344-a348-ac669975ea74"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Chicago"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "114d4915-2f21-48ad-9937-8bcdf3fbb9ee",
+                    "leftValue": "={{ $json['Select Location'] }}",
+                    "rightValue": "New York",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "New York"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "dfc5a7c3-88ab-41e7-bfe1-6f583b745d20",
+                    "leftValue": "={{ $json['Select Location'] }}",
+                    "rightValue": "Miami",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Miami"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a47df8eb-e469-4729-a7be-284dd91f77ac",
+                    "leftValue": "={{ $json['Select Location'] }}",
+                    "rightValue": "Phoenix",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Phoenix"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -576,
+        -64
+      ],
+      "id": "d40d2ba9-a312-457c-97e0-b3299d9708cd",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cae4c40e-b1b6-4107-b501-b89320c33ad0",
+              "name": "Longitude",
+              "value": "-80.19",
+              "type": "string"
+            },
+            {
+              "id": "7dfd5101-2145-437f-af1f-d9bbdc47b0a5",
+              "name": "Latitude",
+              "value": "25.76",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -336,
+        32
+      ],
+      "id": "617ce915-9c62-4fcf-a696-568b0330facc",
+      "name": "Miami Coordinates"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ec26025f-2b73-400c-a1a3-229afd5325ab",
+              "name": "Longitude",
+              "value": "-87.63",
+              "type": "string"
+            },
+            {
+              "id": "fd21ef3b-ac50-49f8-8860-15c7e0c43f5a",
+              "name": "Latitude",
+              "value": "41.88",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -336,
+        -224
+      ],
+      "id": "c0538d5e-54b6-4229-a4c6-48156a6040f6",
+      "name": "Chicago Coordinates"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f6f8bf38-4340-4391-9a27-0b295352d353",
+              "name": "Longitude",
+              "value": "-74.00",
+              "type": "string"
+            },
+            {
+              "id": "39b883f2-d8bc-448e-8a64-9b537a33c11a",
+              "name": "Latitude",
+              "value": "40.71",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -336,
+        -96
+      ],
+      "id": "94a27d34-3847-4026-b2be-e1195cd9e708",
+      "name": "New York Coordinates"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "539a733f-c2e6-4afa-9b9b-1bb940d600eb",
+              "name": "Longitude",
+              "value": "-112.07",
+              "type": "string"
+            },
+            {
+              "id": "374467ab-4c60-4904-8abc-474e6a905a22",
+              "name": "Latitude",
+              "value": "33.44",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -336,
+        160
+      ],
+      "id": "412124c7-cc1b-4839-8f74-1e56fc59f828",
+      "name": "Phoenix Coordinates"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.open-meteo.com/v1/forecast?latitude={{ $json.Latitude }}&longitude={{ $json.Longitude }}&hourly=temperature_2m&forecast_days=1&temperature_unit=fahrenheit",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "92b6865e-55c7-49f8-831f-928877dfdf46",
+      "name": "Weather Pull"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Input: items[0].json contains your weather data\nconst data = items[0].json;\n\n// Today's date in YYYY-MM-DD format (UTC to match data)\nconst today = new Date().toISOString().slice(0, 10);\n\n// Extract arrays\nconst times = data.hourly.time;\nconst temps = data.hourly.temperature_2m;\n\n// Object to store daily high/low\nconst dailySummary = {};\n\n// Loop through times & temps\nfor (let i = 0; i < times.length; i++) {\n  const date = times[i].slice(0, 10); // extract YYYY-MM-DD\n  const temp = temps[i];\n\n  // Skip past dates\n  if (date < today) continue;\n\n  // If new day, initialize\n  if (!dailySummary[date]) {\n    dailySummary[date] = {\n      highest: temp,\n      lowest: temp\n    };\n  } else {\n    // Update high/low\n    if (temp > dailySummary[date].highest) {\n      dailySummary[date].highest = temp;\n    }\n    if (temp < dailySummary[date].lowest) {\n      dailySummary[date].lowest = temp;\n    }\n  }\n}\n\n// Convert to array of results\nconst results = Object.entries(dailySummary).map(([date, values]) => {\n  return {\n    json: {\n      date,\n      highest_temperature: values.highest,\n      lowest_temperature: values.lowest\n    }\n  };\n});\n\nreturn results;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        128,
+        0
+      ],
+      "id": "30472147-dcd4-4bdb-9f19-be77898c2368",
+      "name": "Finding High and Low Temp"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appnhRq071pTpExkS",
+          "mode": "list",
+          "cachedResultName": "The Weather Center",
+          "cachedResultUrl": "https://airtable.com/appnhRq071pTpExkS"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblokRbDNGW2Tv3Co",
+          "mode": "list",
+          "cachedResultName": "Weather Data",
+          "cachedResultUrl": "https://airtable.com/appnhRq071pTpExkS/tblokRbDNGW2Tv3Co"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "High Tempreture": "={{ $json.highest_temperature }}",
+            "Low Tempreture": "={{ $json.lowest_temperature }}",
+            "Date": "={{ $json.date }}",
+            "Location": "={{ $('Location selection form').item.json['Select Location'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "High Tempreture",
+              "displayName": "High Tempreture",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Low Tempreture",
+              "displayName": "Low Tempreture",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        336,
+        0
+      ],
+      "id": "4c02964e-5879-429d-b5d8-a1ec51bb347e",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "0AAI0cj2zE9W0UY0",
+          "name": "Weather center data connection"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Location selection form": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Chicago Coordinates",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "New York Coordinates",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Miami Coordinates",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Phoenix Coordinates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Miami Coordinates": {
+      "main": [
+        [
+          {
+            "node": "Weather Pull",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chicago Coordinates": {
+      "main": [
+        [
+          {
+            "node": "Weather Pull",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New York Coordinates": {
+      "main": [
+        [
+          {
+            "node": "Weather Pull",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Phoenix Coordinates": {
+      "main": [
+        [
+          {
+            "node": "Weather Pull",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weather Pull": {
+      "main": [
+        [
+          {
+            "node": "Finding High and Low Temp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finding High and Low Temp": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 0,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
